@@ -1,0 +1,118 @@
+﻿<Window x:Class="Calculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Calculator.ViewModels"
+        mc:Ignorable="d"
+        Title="Fancy-looking Calculator"
+        Height="480"
+        Width="460"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:CalculatorViewModel />
+    </Window.DataContext>
+    <Grid Margin="20">
+        <Grid.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="Styles/Output.xaml" />
+                    <ResourceDictionary Source="Styles/Button.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </Grid.Resources>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height=".15*" />
+            <RowDefinition Height=".85*" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <TextBlock
+                Style="{StaticResource CalculatorDisplayOutput}"
+                Text="{Binding Display}" />
+        </Grid>
+        <UniformGrid Margin="0,30,0,0" Grid.Row="1" Columns="4" Rows="4">
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="7"
+                Content="7" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="8"
+                Content="8" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="9"
+                Content="9" />
+            <Button
+                Style="{StaticResource Operator}"
+                Command="{Binding InputOperatorCommand}"
+                CommandParameter="/"
+                Content="/" />
+            
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="4"
+                Content="4" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="5"
+                Content="5" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="6"
+                Content="6" />
+            <Button
+                Style="{StaticResource Operator}"
+                Command="{Binding InputOperatorCommand}"
+                CommandParameter="*"
+                Content="*" />
+            
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="1"
+                Content="1" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="2"
+                Content="2" />
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="3"
+                Content="3" />
+            <Button
+                Style="{StaticResource Operator}"
+                Command="{Binding InputOperatorCommand}"
+                CommandParameter="-"
+                Content="-" />
+            
+            <Button
+                Style="{StaticResource Digit}"
+                Command="{Binding InputDigitCommand}"
+                CommandParameter="0"
+                Content="0" />
+            <Button
+                Style="{StaticResource Operator}"
+                Command="{Binding ClearCommand}"
+                Content="CE" />
+            <Button
+                Style="{StaticResource Equal}"
+                Command="{Binding CalculateCommand}"
+                Content="=" />
+            <Button
+                Style="{StaticResource Operator}"
+                Command="{Binding InputOperatorCommand}"
+                CommandParameter="+"
+                Content="+" />
+        </UniformGrid>
+    </Grid>
+</Window>
